@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPS-Zero — Xavier Goff</title>
+<meta name="description" content="RPS-Zero — a robotic arm that plays rock-paper-scissors and never loses. Sensor glove, tendon-driven hand, Raspberry Pi 5. 98% win rate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=3">
+<style>
+.case section{padding:80px 8vw;overflow-x:clip}
+.case section.case-hero{padding-top:170px}
+.case p{color:var(--ink-dim);margin-bottom:16px}
+.case p b{color:var(--ink);font-weight:500}
+.case-meta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;margin-top:10px}
+.split > *{min-width:0}
+.split.wide-r{grid-template-columns:1fr 1.15fr}
+.split.wide-l{grid-template-columns:1.15fr 1fr}
+@media(max-width:900px){.split,.split.wide-r,.split.wide-l{grid-template-columns:1fr}}
+figure{border:1px solid var(--line);background:#fff;padding:10px 10px 0;margin:0}
+figure img,figure video{width:100%;display:block}
+figcaption{padding:11px 4px;text-align:center;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+.spec-list{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.spec-item{background:var(--bg-2);padding:16px 18px}
+.spec-item .t{font-family:var(--font-mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.spec-item .d{font-size:.92rem;color:var(--ink-dim)}
+.repo-link{display:inline-block;margin-top:20px;font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);padding:13px 26px;transition:all .3s}
+.repo-link:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+.repo-link.ml2{margin-left:14px}
+@media(max-width:640px){.repo-link.ml2{margin-left:0}}
+.back-row{padding:0 8vw 90px;max-width:1200px;margin:0 auto}
+.rv,.rv-l,.rv-r{opacity:0;transition:opacity .9s ease, transform .9s cubic-bezier(.22,1,.36,1)}
+.rv{transform:translateY(34px)}
+.rv-l{transform:translateX(-46px)}
+.rv-r{transform:translateX(46px)}
+.in .rv,.in .rv-l,.in .rv-r{opacity:1;transform:none}
+.in .dl1{transition-delay:.15s}.in .dl2{transition-delay:.3s}.in .dl3{transition-delay:.45s}
+
+/* hero: the submission film */
+.hero-film{margin-top:6px}
+.hero-film video{aspect-ratio:16/9;background:#0d1112}
+.hero-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:54px;margin-top:40px;align-items:start}
+.hero-intro > *{min-width:0}
+@media(max-width:900px){.hero-intro{grid-template-columns:1fr;gap:10px}}
+
+/* system strip (same as Lecture Pulse) */
+.arch{margin-top:34px;border:1px solid var(--line);background:var(--bg-2);padding:26px 20px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--ink-dim);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;text-align:center}
+.arch .node{color:var(--accent);font-weight:500;letter-spacing:.12em;line-height:1.5}
+.arch .node small{display:block;color:var(--ink-dim);font-weight:400;font-size:10px;letter-spacing:.15em}
+.arch .link{color:var(--accent);white-space:nowrap}
+.arch .ar{color:var(--accent);font-weight:400;font-size:14px}
+@media(max-width:640px){.arch{flex-direction:column;gap:12px}.arch .ar{display:inline-block;transform:rotate(90deg)}}
+.lead{font-size:1.08rem;max-width:760px}
+.note{margin-top:22px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--ink-dim);border-left:3px solid var(--accent);padding:4px 0 4px 14px;max-width:760px}
+.note b{color:var(--ink);font-weight:500}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.moves > div{background:var(--bg-2);padding:20px 20px 18px}
+.moves .t{font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.moves .big{font-weight:600;font-size:1.05rem;margin-bottom:6px}
+.moves .d{font-size:.9rem;color:var(--ink-dim)}
+@media(max-width:760px){.moves{grid-template-columns:1fr}}
+/* build photos */
+.build{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;margin-top:10px;align-items:stretch}
+.build > *{min-width:0}
+.build .stack{display:grid;gap:26px}
+.build figure{display:flex;flex-direction:column}
+.build figure img{flex:1;min-height:0;object-fit:cover}
+.build .tall img{aspect-ratio:3/4}
+.build .stack img{aspect-ratio:4/3}
+@media(max-width:900px){.build{grid-template-columns:1fr}.build .tall img{aspect-ratio:4/3}}
+
+/* portfolio click-through */
+.pf{display:grid;grid-template-columns:1.6fr 1fr;gap:44px;align-items:start;margin-top:10px}
+.pf > *{min-width:0}
+@media(max-width:960px){.pf{grid-template-columns:1fr;gap:26px}}
+.pf-stage{position:relative}
+.pf-frame{position:relative;aspect-ratio:1191/842;overflow:hidden;background:#fff}
+.pf-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:zoom-in;opacity:0;transform:translateX(24px);transition:opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1)}
+.pf-frame img.on{opacity:1;transform:none;z-index:1}
+.pf-frame img:not(.on){pointer-events:none}
+.pf-frame img.off-l{transform:translateX(-24px)}
+.pf-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;
+  background:repeating-linear-gradient(-45deg, transparent, transparent 12px, rgba(23,24,26,.05) 12px, rgba(23,24,26,.05) 13px);
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;color:var(--ink-dim)}
+.pf-ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.pf-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:1.5px solid var(--ink);padding:11px 20px;cursor:pointer;transition:all .3s}
+.pf-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+.pf-dots{display:flex;gap:8px;flex:1;justify-content:center}
+.pf-dot{width:34px;height:4px;border:none;background:var(--line-bright);cursor:pointer;padding:0;transition:background .3s}
+.pf-dot.on{background:var(--accent)}
+.pf-count{font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;color:var(--ink-dim);margin-bottom:14px}
+.pf-count b{color:var(--accent);font-weight:500}
+.pf-info{border:1px solid var(--line);background:var(--bg-2);padding:28px 28px 22px;position:relative}
+.pf-info::before{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:var(--accent)}
+.pf-info h3{font-size:1.5rem;font-weight:600;letter-spacing:.02em;margin-bottom:10px}
+.pf-info p{font-size:.95rem}
+.pf-list{list-style:none;margin-top:6px;border-top:1px solid var(--line)}
+.pf-list li{font-size:.9rem;color:var(--ink-dim);padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.pf-list li::before{content:'◈';color:var(--accent);font-size:10px;line-height:2.1}
+.pf-text{transition:opacity .35s ease}
+.pf-text.fade{opacity:0}
+.pf-hint{font-family:var(--font-mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);margin-top:14px}
+@media(max-width:640px){.pf-btn{padding:10px 14px;font-size:11px;letter-spacing:.1em}.pf-dot{width:20px}.pf-hint{display:none}.pf-info{padding:22px 20px 16px}}
+
+/* lightbox: click any image to expand */
+.case figure img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(23,24,26,.92);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;padding:8px;border:1px solid var(--line)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1.5px solid rgba(255,255,255,.55);background:rgba(23,24,26,.55);color:#fff;font-family:var(--font-mono);font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:all .25s}
+.lb-nav:hover{border-color:var(--accent);color:var(--accent)}
+.lb-prev{left:2vw}.lb-next{right:2vw}
+.lb-count{position:absolute;bottom:2.2vh;left:0;right:0;text-align:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.75);display:none}
+.lightbox.gal .lb-nav{display:flex}.lightbox.gal .lb-count{display:block}
+.lightbox.gal{padding:4vh 9vw 7vh}
+@media(max-width:640px){.lb-nav{width:40px;height:40px}.lightbox.gal{padding:4vh 3vw 9vh}.lb-prev{left:3vw;top:auto;bottom:2vh;transform:none}.lb-next{right:3vw;top:auto;bottom:2vh;transform:none}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<nav>
+  <a href="../index.html" aria-label="Home">
+    <svg class="nav-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M26 23 L54 45 L75 77 L47 54 Z"/><path d="M76 24 L58 42 L66 50 Z"/><path d="M24 76 L42 58 L34 50 Z"/>
+    </svg>
+  </a>
+  <div class="nav-links"><a href="../index.html#projects">← All Projects</a></div>
+</nav>
+
+<div class="case">
+
+<!-- ================= HERO: SUBMISSION FILM ================= -->
+<section class="case-hero in">
+  <div class="kicker rv">Physical Computing — Imperial College London · 2026–27</div>
+  <h2 class="section-title rv dl1">RPS-Zero</h2>
+  <div class="rule" style="transform:scaleX(1)"></div>
+  <figure class="hero-film rv dl1">
+    <video src="../photos/rpszero/showcase.mp4" poster="../photos/rpszero/poster.jpg" controls muted autoplay loop playsinline preload="metadata"></video>
+    <figcaption>Final submission film — tap for sound</figcaption>
+  </figure>
+  <div class="hero-intro">
+    <div>
+      <div class="contribs rv dl1">WITH <a href="https://www.linkedin.com/in/ozan-kardes-345302321/" target="_blank" rel="noopener">Ozan Kardes</a></div>
+      <p class="rv dl2" style="margin-top:18px">A robotic arm that plays rock-paper-scissors against you — and never loses.
+      You wear a <b>sensor glove</b> that feels like a controller but works as a spy: two flex
+      sensors and an IMU tell the arm what you're throwing the moment you throw it, and the arm
+      plays the counter-move with <b>five tendon-driven fingers</b> in time with your SHOOT.</p>
+      <p class="rv dl2">I designed all of the arm's mechanical CAD in Onshape; Ozan built the glove
+      and software, and we built the electronics together.</p>
+    </div>
+    <div>
+      <div class="case-meta awards rv dl3" style="margin-top:0">
+        <span class="award special">98% Win Rate — 79 of 81 Rounds</span>
+        <span class="award">7 Servos</span>
+        <span class="award">27 Printed Parts</span>
+        <span class="award">~£51 in Parts</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO CLICK-THROUGH ================= -->
+<section class="watch" id="portfolio">
+  <div class="kicker rv">01 — Portfolio</div>
+  <h2 class="section-title rv dl1">The Portfolio, Page by Page</h2>
+  <div class="rule" style="transform:scaleX(1)"></div>
+  <div class="pf rv dl1">
+    <div class="pf-stage">
+      <figure>
+        <div class="pf-frame" id="pf-frame"></div>
+        <figcaption id="pf-cap">Portfolio page</figcaption>
+      </figure>
+      <div class="pf-ctrl">
+        <button class="pf-btn" id="pf-prev" aria-label="Previous page">← Prev</button>
+        <div class="pf-dots" id="pf-dots"></div>
+        <button class="pf-btn" id="pf-next" aria-label="Next page">Next →</button>
+      </div>
+      <div class="pf-hint">Click the page to enlarge · ← → keys to flip</div>
+    </div>
+    <div class="pf-info">
+      <div class="pf-text" id="pf-text"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="watch">
+  <div class="kicker rv">02 — System</div>
+  <h2 class="section-title rv dl1">How It Works</h2>
+  <div class="rule" style="transform:scaleX(1)"></div>
+  <p class="lead rv dl1">The glove reads your hand, the Pi decides, and the arm plays the counter-move — all
+  before you finish your <b>SHOOT</b>.</p>
+  <div class="arch rv dl2">
+    <span class="node">GLOVE<small>IMU + 2 FLEX SENSORS</small></span>
+    <b class="ar">→</b><span class="link">I²C</span><b class="ar">→</b>
+    <span class="node">RASPBERRY PI 5<small>GAME LOOP + DECISION</small></span>
+    <b class="ar">→</b><span class="link">I²C</span><b class="ar">→</b>
+    <span class="node">PCA9685<small>SERVO DRIVER</small></span>
+    <b class="ar">→</b>
+    <span class="node">7 SERVOS<small>PUMP · TWIST · SHOOT</small></span>
+  </div>
+  <div class="note rv dl2"><b>Why a glove?</b> Our first camera prototype drew ~500&nbsp;mA and lagged so much the hand played too late — so we moved the sensing onto the player.</div>
+  <figure class="rv dl1" style="margin-top:40px">
+    <img src="../photos/rpszero/pump-twist-shoot.jpg" alt="The arm's three motions: pump, twist and shoot" loading="lazy">
+    <figcaption>Three motions — pump · twist · shoot</figcaption>
+  </figure>
+  <div class="moves rv dl2">
+    <div><div class="t">Pump</div><div class="big">MG90 · 3:1 gearing</div><div class="d">The forearm pumps in rhythm with you, with a ball-bearing counterweight taking the load.</div></div>
+    <div><div class="t">Twist</div><div class="big">MG92B · geared wrist</div><div class="d">A 1:1.2 bearing-supported wrist rotates the palm into position.</div></div>
+    <div><div class="t">Shoot</div><div class="big">5× MG92B · Kevlar tendons</div><div class="d">Fingers pull closed on 0.4&nbsp;mm Kevlar and spring open on elastics.</div></div>
+  </div>
+</section>
+
+<!-- ================= BUILD ================= -->
+<section class="watch">
+  <div class="kicker rv">03 — Build</div>
+  <h2 class="section-title rv dl1">Building &amp; Playing</h2>
+  <div class="rule" style="transform:scaleX(1)"></div>
+  <div class="build">
+    <figure class="tall rv-l dl1"><img src="../photos/rpszero/hand-escalator.jpg" alt="Early working version of the arm and hand" loading="lazy"><figcaption>Early stages — first working arm</figcaption></figure>
+    <div class="stack">
+      <figure class="rv-r dl1"><img src="../photos/rpszero/demo.jpg" alt="Playing against RPS-Zero with the sensor glove" loading="lazy"><figcaption>Playing against the arm</figcaption></figure>
+      <figure class="rv-r dl2"><img src="../photos/rpszero/workbench.jpg" alt="Demo-day spread of the arm, glove and printed parts for the presentation" loading="lazy"><figcaption>Demo-day spread for the presentation</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REPOSITORY ================= -->
+<section class="watch">
+  <div class="kicker rv">04 — Repository</div>
+  <h2 class="section-title rv dl1">CAD, Code &amp; Repository</h2>
+  <div class="rule" style="transform:scaleX(1)"></div>
+  <p class="rv dl1" style="max-width:760px">The full CAD assembly is open on Onshape, and the Raspberry Pi code, glove drivers and off-Pi test suite are on GitHub.</p>
+  <a class="repo-link rv dl2" href="https://github.com/XavierGoff/RPS-Zero" target="_blank" rel="noopener">View the repository ↗</a>
+  <a class="repo-link ml2 rv dl2" href="https://cad.onshape.com/documents/33a41c8d50b2ed0b941671a8/w/9d54d70f4a0dc0aa2dee1260/e/f0049674c43c44e642c42ded?renderMode=0&amp;uiState=6b1b22b1bee38b852b9552db" target="_blank" rel="noopener">Open the CAD in Onshape ↗</a>
+</section>
+
+</div>
+
+<div class="back-row"><a class="repo-link" href="../index.html#projects">← Back to all projects</a></div>
+
+<footer>
+  <span>© 2026 XAVIER GOFF</span>
+  <span>DESIGNED BY XAVIER · CODED WITH <a class="credit" href="https://claude.ai" target="_blank" rel="noopener">CLAUDE</a></span>
+</footer>
+
+<script>
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('section.watch').forEach(s => io.observe(s));
+</script>
+<script>
+/* Lightbox — click any image to expand */
+const lb = document.createElement('div');
+lb.className = 'lightbox';
+lb.innerHTML = '<img alt=""><button class="lb-nav lb-prev" aria-label="Previous page">←</button><button class="lb-nav lb-next" aria-label="Next page">→</button><div class="lb-count"></div>';
+document.body.appendChild(lb);
+const lbImg = lb.querySelector('img');
+function openLightbox(src){ lb.classList.remove('gal'); lbImg.src = src; lb.classList.add('open'); }
+function closeLightbox(){ lb.classList.remove('open', 'gal'); }
+lb.addEventListener('click', e => { if (!e.target.closest('.lb-nav')) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox(); });
+</script>
+<script>
+/* ============================================================
+   PORTFOLIO PAGES — one entry per A3 page.
+   Images live in photos/rpszero/portfolio/ (p1.jpg … p5.jpg).
+   ============================================================ */
+const PAGES = [
+  { src: "../photos/rpszero/portfolio/p1.jpg", label: "Page 01 — Overview", title: "The Idea",
+    text: "What RPS-Zero is and why it's unconventional: the player wears the very thing that betrays them.",
+    points: ["Hero shot of the arm and glove at the demo", "How a round works, from putting on the glove to the counter-move", "Rock, paper and scissors hand poses", "Gesture truth table — two flex sensors, three moves"] },
+  { src: "../photos/rpszero/portfolio/p2.jpg", label: "Page 02 — Design Journey", title: "From Sketch to Final",
+    text: "How the arm evolved from first sketches through two major versions to the final build.",
+    points: ["Initial sketches and MG90 torque calculations", "V1 — forearm rework for easier assembly", "V2 — 3:1 pump gearing and the counterweight", "Palm V1 → V2, and why we dropped the camera for a glove"] },
+  { src: "../photos/rpszero/portfolio/p3.jpg", label: "Page 03 — Mechanical", title: "Mechanical Design",
+    text: "The full exploded assembly, with each mechanism called out part by part.",
+    points: ["Exploded view — counterweight, geared wrist, finger joints", "Fingers, wrist & palm and forearm breakdowns", "Specifications and bill of materials", "QR link to the full Onshape model"] },
+  { src: "../photos/rpszero/portfolio/p4.jpg", label: "Page 04 — Electronics", title: "Electronics & Hardware",
+    text: "Everything between the glove and the servos, and how it's powered without browning out the Pi.",
+    points: ["Pictorial wiring and the full KiCad schematic", "Glove build — flex-sensor clips and the IMU/ADC box", "Power strategy and measured current draw", "Electronics components and why we used a PCA9685"] },
+  { src: "../photos/rpszero/portfolio/p5.jpg", label: "Page 05 — Software & Results", title: "Software & Results",
+    text: "The code that turns glove signals into a winning move, and how well it actually played.",
+    points: ["Code architecture and the game state machine", "98% win rate across 81 decided rounds", "Version history, code quality, limits and next steps", "Pump detection, flex sensing and timing around SHOOT"] }
+];
+
+(() => {
+  const frame = document.getElementById('pf-frame');
+  const dots  = document.getElementById('pf-dots');
+  const text  = document.getElementById('pf-text');
+  const cap   = document.getElementById('pf-cap');
+  let cur = 0;
+
+  const imgs = PAGES.map((p, i) => {
+    const im = new Image();
+    im.src = p.src; im.alt = p.label; if (i) im.loading = 'lazy';
+    im.onerror = () => { const d = document.createElement('div'); d.className = 'pf-empty'; d.textContent = 'ADD ' + p.src.replace('../', ''); im.replaceWith(d); imgs[i] = d; if (i === cur) d.style.zIndex = 1; else d.style.display = 'none'; };
+    im.addEventListener('click', () => openGallery());
+    frame.appendChild(im);
+    const b = document.createElement('button');
+    b.className = 'pf-dot'; b.setAttribute('aria-label', p.label);
+    b.addEventListener('click', () => go(i));
+    dots.appendChild(b);
+    return im;
+  });
+
+  function render(i, dir) {
+    imgs.forEach((el, k) => {
+      if (el.tagName !== 'IMG') { el.style.display = k === i ? '' : 'none'; return; }
+      el.classList.remove('on', 'off-l');
+      if (k === i) el.classList.add('on'); else if (dir < 0 ? k > i : k < i) el.classList.add('off-l');
+    });
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    const p = PAGES[i];
+    text.classList.add('fade');
+    setTimeout(() => {
+      text.innerHTML =
+        '<div class="pf-count"><b>' + String(i + 1).padStart(2, '0') + '</b> / ' + String(PAGES.length).padStart(2, '0') + '</div>' +
+        '<div class="kicker" style="margin-bottom:10px;font-size:11px;letter-spacing:.3em">' + p.label + '</div>' +
+        '<h3>' + p.title + '</h3><p>' + p.text + '</p>' +
+        '<ul class="pf-list">' + p.points.map(t => '<li>' + t + '</li>').join('') + '</ul>';
+      text.classList.remove('fade');
+    }, 200);
+    cap.textContent = p.label;
+  }
+  const lbCount = lb.querySelector('.lb-count');
+  function syncLb() { lbImg.src = PAGES[cur].src; lbCount.textContent = PAGES[cur].label.toUpperCase() + '  ·  ' + (cur + 1) + ' / ' + PAGES.length; }
+  function openGallery() { syncLb(); lb.classList.add('open', 'gal'); }
+  lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); go(cur - 1); syncLb(); });
+  lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); go(cur + 1); syncLb(); });
+  function go(i) { const n = (i + PAGES.length) % PAGES.length; const dir = n >= cur ? 1 : -1; cur = n; render(cur, dir); }
+
+  document.getElementById('pf-prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('pf-next').addEventListener('click', () => go(cur + 1));
+  document.addEventListener('keydown', e => {
+    if (lb.classList.contains('open')) {
+      if (!lb.classList.contains('gal')) return;
+      if (e.key === 'ArrowRight') { go(cur + 1); syncLb(); }
+      if (e.key === 'ArrowLeft') { go(cur - 1); syncLb(); }
+      return;
+    }
+    const r = frame.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+  let x0 = null;
+  frame.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  frame.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+
+  render(0, 1);
+})();
+
+document.querySelectorAll('.case figure:not(.hero-film) > img').forEach(im => im.addEventListener('click', () => openLightbox(im.src)));
+</script>
+</body>
+</html>
