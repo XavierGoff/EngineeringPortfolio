@@ -100,6 +100,20 @@ const PROJECTS = [
     ],
     image: "photos/car-race-front.png",
     imageHover: "photos/car-race-iso.png"
+  },
+  {
+    category: "Course",
+    title: "RPS-Zero",
+    subtitle: "Physical Computing — Imperial College London",
+    years: "2026–2027",
+    description: "Designed all the mechanical CAD for a robotic arm that plays rock-paper-scissors and never loses. A sensor glove reads the player's hand mid-throw, and the arm's tendon-driven fingers, geared wrist and pumping elbow play the counter-move in time with SHOOT.",
+    awards: ["98% Win Rate — 79 of 81 Rounds"],
+    slug: "rps-zero",
+    contributors: [
+      { name: "Ozan Kardes", url: "https://www.linkedin.com/in/ozan-kardes-345302321/" }
+    ],
+    image: "photos/rpszero-front.png",
+    imageHover: "photos/rpszero-iso.png"
   }
 ];
 
@@ -188,7 +202,8 @@ const GALLERY = [
   { src: "photos/gallery/17.jpg", title: "SPGS — with the Deputy Mayor of London" },
   { src: "photos/gallery/18.jpg", title: "CGCU Makeathon Win" },
   { src: "photos/gallery/19.jpg", title: "CGCU Makeathon Field Testing" },
-  { src: "photos/gallery/20.jpg", title: "EPFL Robohack 2026" }
+  { src: "photos/gallery/20.jpg", title: "EPFL Robohack 2026" },
+  { src: "photos/gallery/21.jpg", title: "RPS-Zero — You Can't Win" }
 ];
 
 /* Marquee text — EDIT freely */
