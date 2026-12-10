@@ -423,3 +423,24 @@ footer{
   .spec-sheet{grid-template-columns:1fr 1fr}
   .spec:first-child{grid-column:1/-1}
 }
+
+/* ---------- project category tags (colours match the skills section) ---------- */
+.proj-cat[data-cat="Robotics"]{color:#e8501f;border-color:#e8501f;background:#fdeee8}
+.proj-cat[data-cat="Course"]{color:#2563c9;border-color:#9dbcee;background:#e9f1fd}
+.proj-cat[data-cat="Personal"]{color:#d4386f;border-color:#f0a9c2;background:#fdeaf1}
+.proj-cat[data-cat="Concept"]{color:#7c4ddb;border-color:#c4b0f5;background:#f2edfe}
+
+/* ---------- "More work" row under the main projects ---------- */
+#more-work{margin-top:-20px}
+.more-head{font-family:var(--font-mono);font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px}
+.more-item{display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:18px;padding:18px 24px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);margin-bottom:10px;position:relative;transition:border-color .3s, box-shadow .3s, transform .3s}
+.more-item::before{content:'';position:absolute;left:0;top:0;width:3px;height:0;background:var(--accent);transition:height .35s cubic-bezier(.22,1,.36,1)}
+.more-item:hover{border-color:var(--line-bright);box-shadow:0 14px 34px -24px rgba(23,24,26,.35);transform:translateY(-2px)}
+.more-item:hover::before{height:100%}
+.more-title{font-size:1.15rem;font-weight:600;letter-spacing:.02em}
+.more-item .proj-cat{justify-self:start;white-space:nowrap}
+.more-desc{color:var(--ink-dim);font-size:.92rem;min-width:0}
+.more-years{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);letter-spacing:.15em;white-space:nowrap}
+.more-arrow{font-family:var(--font-mono);color:var(--accent);transition:transform .3s}
+.more-item:hover .more-arrow{transform:translateX(4px)}
+@media(max-width:760px){.more-item{grid-template-columns:auto 1fr auto;gap:8px 12px;padding:16px 18px}.more-desc{grid-column:1/-1;grid-row:2}.more-years{display:none}}

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleanstep-X — Xavier Goff</title>
+<meta name="description" content="Cleanstep-X — a trainer with a detachable, machine-washable upper and a thumb-release lock. Design Engineering Principles footwear project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=3">
+<style>
+.case section{padding:80px 8vw;overflow-x:clip}
+.case section.case-hero{padding-top:170px}
+.case p{color:var(--ink-dim);margin-bottom:16px}
+.case p b{color:var(--ink);font-weight:500}
+.case-meta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;margin-top:10px}
+.split > *{min-width:0}
+.split.wide-r{grid-template-columns:1fr 1.15fr}
+.split.wide-l{grid-template-columns:1.15fr 1fr}
+@media(max-width:900px){.split,.split.wide-r,.split.wide-l{grid-template-columns:1fr}}
+figure{border:1px solid var(--line);background:#fff;padding:10px 10px 0;margin:0}
+figure img,figure video{width:100%;display:block}
+figcaption{padding:11px 4px;text-align:center;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+.spec-list{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.spec-item{background:var(--bg-2);padding:16px 18px}
+.spec-item .t{font-family:var(--font-mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.spec-item .d{font-size:.92rem;color:var(--ink-dim)}
+.repo-link{display:inline-block;margin-top:20px;font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);padding:13px 26px;transition:all .3s}
+.repo-link:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+.repo-link.ml2{margin-left:14px}
+@media(max-width:640px){.repo-link.ml2{margin-left:0}}
+.back-row{padding:0 8vw 90px;max-width:1200px;margin:0 auto}
+.rv,.rv-l,.rv-r{opacity:0;transition:opacity .9s ease, transform .9s cubic-bezier(.22,1,.36,1)}
+.rv{transform:translateY(34px)}
+.rv-l{transform:translateX(-46px)}
+.rv-r{transform:translateX(46px)}
+.in .rv,.in .rv-l,.in .rv-r{opacity:1;transform:none}
+.in .dl1{transition-delay:.15s}.in .dl2{transition-delay:.3s}.in .dl3{transition-delay:.45s}
+
+/* hero: the submission film */
+.hero-film{margin-top:6px}
+.hero-film video{aspect-ratio:16/9;background:#0d1112}
+.hero-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:54px;margin-top:40px;align-items:start}
+.hero-intro > *{min-width:0}
+@media(max-width:900px){.hero-intro{grid-template-columns:1fr;gap:10px}}
+
+/* system strip (same as Lecture Pulse) */
+.arch{margin-top:34px;border:1px solid var(--line);background:var(--bg-2);padding:26px 20px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--ink-dim);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;text-align:center}
+.arch .node{color:var(--accent);font-weight:500;letter-spacing:.12em;line-height:1.5}
+.arch .node small{display:block;color:var(--ink-dim);font-weight:400;font-size:10px;letter-spacing:.15em}
+.arch .link{color:var(--accent);white-space:nowrap}
+.arch .ar{color:var(--accent);font-weight:400;font-size:14px}
+@media(max-width:640px){.arch{flex-direction:column;gap:12px}.arch .ar{display:inline-block;transform:rotate(90deg)}}
+.lead{font-size:1.08rem;max-width:760px}
+.note{margin-top:22px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--ink-dim);border-left:3px solid var(--accent);padding:4px 0 4px 14px;max-width:760px}
+.note b{color:var(--ink);font-weight:500}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.moves > div{background:var(--bg-2);padding:20px 20px 18px}
+.moves .t{font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.moves .big{font-weight:600;font-size:1.05rem;margin-bottom:6px}
+.moves .d{font-size:.9rem;color:var(--ink-dim)}
+@media(max-width:760px){.moves{grid-template-columns:1fr}}
+/* build photos */
+.build{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;margin-top:10px;align-items:stretch}
+.build > *{min-width:0}
+.build .stack{display:grid;gap:26px}
+.build figure{display:flex;flex-direction:column}
+.build figure img{flex:1;min-height:0;object-fit:cover}
+.build .tall img{aspect-ratio:3/4}
+.build .stack img{aspect-ratio:4/3}
+@media(max-width:900px){.build{grid-template-columns:1fr}.build .tall img{aspect-ratio:4/3}}
+
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
+.grid4 figure img{aspect-ratio:4/3;object-fit:cover}
+@media(max-width:760px){.grid4{grid-template-columns:1fr}}
+/* portfolio click-through */
+.pf{display:grid;grid-template-columns:1.6fr 1fr;gap:44px;align-items:start;margin-top:10px}
+.pf > *{min-width:0}
+@media(max-width:960px){.pf{grid-template-columns:1fr;gap:26px}}
+.pf-stage{position:relative}
+.pf-frame{position:relative;aspect-ratio:1191/842;overflow:hidden;background:#fff}
+.pf-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:zoom-in;opacity:0;transform:translateX(24px);transition:opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1)}
+.pf-frame img.on{opacity:1;transform:none;z-index:1}
+.pf-frame img:not(.on){pointer-events:none}
+.pf-frame img.off-l{transform:translateX(-24px)}
+.pf-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;
+  background:repeating-linear-gradient(-45deg, transparent, transparent 12px, rgba(23,24,26,.05) 12px, rgba(23,24,26,.05) 13px);
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;color:var(--ink-dim)}
+.pf-ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.pf-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:1.5px solid var(--ink);padding:11px 20px;cursor:pointer;transition:all .3s}
+.pf-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+.pf-dots{display:flex;gap:8px;flex:1;justify-content:center}
+.pf-dot{width:34px;height:4px;border:none;background:var(--line-bright);cursor:pointer;padding:0;transition:background .3s}
+.pf-dot.on{background:var(--accent)}
+.pf-dots{min-width:0}
+.pf-dot{flex:1 1 0;max-width:34px;min-width:6px}
+.pf-btn{white-space:nowrap}
+.pf-count{font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;color:var(--ink-dim);margin-bottom:14px}
+.pf-count b{color:var(--accent);font-weight:500}
+.pf-info{border:1px solid var(--line);background:var(--bg-2);padding:28px 28px 22px;position:relative}
+.pf-info::before{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:var(--accent)}
+.pf-info h3{font-size:1.5rem;font-weight:600;letter-spacing:.02em;margin-bottom:10px}
+.pf-info p{font-size:.95rem}
+.pf-list{list-style:none;margin-top:6px;border-top:1px solid var(--line)}
+.pf-list li{font-size:.9rem;color:var(--ink-dim);padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.pf-list li::before{content:'◈';color:var(--accent);font-size:10px;line-height:2.1}
+.pf-text{transition:opacity .35s ease}
+.pf-text.fade{opacity:0}
+.pf-hint{font-family:var(--font-mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);margin-top:14px}
+@media(max-width:640px){.pf-btn{padding:10px 14px;font-size:11px;letter-spacing:.1em}.pf-dot{width:20px}.pf-hint{display:none}.pf-info{padding:22px 20px 16px}}
+
+/* lightbox: click any image to expand */
+.case figure img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(23,24,26,.92);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;padding:8px;border:1px solid var(--line)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1.5px solid rgba(255,255,255,.55);background:rgba(23,24,26,.55);color:#fff;font-family:var(--font-mono);font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:all .25s}
+.lb-nav:hover{border-color:var(--accent);color:var(--accent)}
+.lb-prev{left:2vw}.lb-next{right:2vw}
+.lb-count{position:absolute;bottom:2.2vh;left:0;right:0;text-align:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.75);display:none}
+.lightbox.gal .lb-nav{display:flex}.lightbox.gal .lb-count{display:block}
+.lightbox.gal{padding:4vh 9vw 7vh}
+@media(max-width:640px){.lb-nav{width:40px;height:40px}.lightbox.gal{padding:4vh 3vw 9vh}.lb-prev{left:3vw;top:auto;bottom:2vh;transform:none}.lb-next{right:3vw;top:auto;bottom:2vh;transform:none}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<nav>
+  <a href="../index.html" aria-label="Home">
+    <svg class="nav-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M26 23 L54 45 L75 77 L47 54 Z"/><path d="M76 24 L58 42 L66 50 Z"/><path d="M24 76 L42 58 L34 50 Z"/>
+    </svg>
+  </a>
+  <div class="nav-links"><a href="../index.html#projects">← All Projects</a></div>
+</nav>
+
+<div class="case">
+
+<!-- ================= HERO ================= -->
+<section class="case-hero in">
+  <div class="kicker rv">Design Engineering Principles — Imperial College London · 2025–26</div>
+  <h2 class="section-title rv dl1">Cleanstep-X</h2>
+  <div class="rule" style="transform:scaleX(1)"></div>
+  <div class="split wide-r">
+    <div>
+      <div class="contribs rv dl1">INDIVIDUAL PROJECT</div>
+      <p class="rv dl2" style="margin-top:18px">A trainer with a <b>detachable upper</b>: unclip it from the sole with one
+      thumb, throw the upper in the washing machine, scrub the sole, and clip it back together.</p>
+      <p class="rv dl2">Shoes trap sweat and dirt that breed bacteria, cause odour and break down
+      the materials early. I took the problem from research and <b>15 ideas</b> through lo-fi
+      prototypes, measurable requirements, four design iterations and a user survey.</p>
+    </div>
+    <figure class="rv-r dl1">
+      <img src="../photos/cleanstepx/final-design.png" alt="Cleanstep-X final design with annotations">
+      <figcaption>Final design — thumb-release lock, washable upper</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO CLICK-THROUGH ================= -->
+<section class="watch" id="portfolio">
+  <div class="kicker rv">01 — Portfolio</div>
+  <h2 class="section-title rv dl1">The Portfolio, Page by Page</h2>
+  <div class="rule" style="transform:scaleX(1)"></div>
+  <div class="pf rv dl1">
+    <div class="pf-stage">
+      <figure>
+        <div class="pf-frame" id="pf-frame"></div>
+        <figcaption id="pf-cap">Portfolio page</figcaption>
+      </figure>
+      <div class="pf-ctrl">
+        <button class="pf-btn" id="pf-prev" aria-label="Previous page">← Prev</button>
+        <div class="pf-dots" id="pf-dots"></div>
+        <button class="pf-btn" id="pf-next" aria-label="Next page">Next →</button>
+      </div>
+      <div class="pf-hint">Click the page to enlarge · ← → keys to flip</div>
+    </div>
+    <div class="pf-info">
+      <div class="pf-text" id="pf-text"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="watch">
+  <div class="kicker rv">02 — Process</div>
+  <h2 class="section-title rv dl1">From Problem to Product</h2>
+  <div class="rule" style="transform:scaleX(1)"></div>
+  <p class="lead rv dl1">How might we redesign shoe construction to make cleaning and repair simple —
+  without sacrificing support or everyday performance?</p>
+  <div class="arch rv dl2">
+    <span class="node">RESEARCH<small>5 W'S + HMW</small></span><b class="ar">→</b>
+    <span class="node">15 IDEAS<small>SCORED</small></span><b class="ar">→</b>
+    <span class="node">2 CONCEPTS<small>STRESS-TESTED</small></span><b class="ar">→</b>
+    <span class="node">LO-FI PROTOTYPES</span><b class="ar">→</b>
+    <span class="node">REQUIREMENTS<small>MEASURABLE</small></span><b class="ar">→</b>
+    <span class="node">4 ITERATIONS<small>MORPHOLOGY</small></span><b class="ar">→</b>
+    <span class="node">VALIDATION<small>SURVEY + BENCHMARK</small></span>
+  </div>
+  <div class="moves rv dl2">
+    <div><div class="t">Secure</div><div class="big">≥300 N pull-off</div><div class="d">The sole can't detach while walking or running, over 1000+ attach cycles.</div></div>
+    <div><div class="t">Washable</div><div class="big">500+ washes at 40 °C</div><div class="d">A knitted polyester upper that survives the machine and dries within 8 hours.</div></div>
+    <div><div class="t">Easy</div><div class="big">≤15 s to detach</div><div class="d">A thumb-operated release with 10–20 N of force — no tools.</div></div>
+    <div><div class="t">Supportive</div><div class="big">≤2 mm movement</div><div class="d">An internal TPU stabilising cage keeps it feeling like a normal trainer.</div></div>
+    <div><div class="t">Clear</div><div class="big">Click + colour</div><div class="d">An audible click and a green/red indicator confirm it's locked.</div></div>
+    <div><div class="t">Safe</div><div class="big">≥0.5 mm edge radius</div><div class="d">A flush, soft-overmoulded mechanism with no pressure points.</div></div>
+  </div>
+</section>
+
+<!-- ================= PROTOTYPING ================= -->
+<section class="watch">
+  <div class="kicker rv">03 — Prototyping</div>
+  <h2 class="section-title rv dl1">Lo-Fi Prototypes</h2>
+  <div class="rule" style="transform:scaleX(1)"></div>
+  <div class="grid4">
+    <figure class="rv dl1"><img src="../photos/cleanstepx/prototype-strap-1.jpg" alt="Strapped detachable-sole prototype" loading="lazy"><figcaption>Strapped detachable sole</figcaption></figure>
+    <figure class="rv dl2"><img src="../photos/cleanstepx/prototype-strap-2.jpg" alt="Strapped prototype with the sole removed" loading="lazy"><figcaption>Upper and sole separated</figcaption></figure>
+    <figure class="rv dl1"><img src="../photos/cleanstepx/prototype-uv.jpg" alt="UV-light concept electronics prototype" loading="lazy"><figcaption>UV-light electronics test</figcaption></figure>
+    <figure class="rv dl2"><img src="../photos/cleanstepx/workshop.jpg" alt="Foam and vacuum-formed lo-fi shoe prototypes" loading="lazy"><figcaption>Foam, hotwire &amp; vacuum-forming workshop</figcaption></figure>
+  </div>
+  <div class="note rv dl2"><b>What prototyping decided:</b> the strap let the upper shift, so the final design uses a clip-on mechanical lock — and the UV electronics proved bulky, fragile and impossible to waterproof, so the washable upper won.</div>
+</section>
+
+<!-- ================= REPOSITORY ================= -->
+<section class="watch">
+  <div class="kicker rv">04 — Repository</div>
+  <h2 class="section-title rv dl1">Sketches, Research &amp; Portfolio</h2>
+  <div class="rule" style="transform:scaleX(1)"></div>
+  <p class="rv dl1" style="max-width:760px">Every sketch, prototype photo, survey result and the full 24-page portfolio are on GitHub. The 3D visualisations in the portfolio were generated with AI from my sketches and are labelled as such.</p>
+  <a class="repo-link rv dl2" href="https://github.com/XavierGoff/Cleanstep-X" target="_blank" rel="noopener">View the repository ↗</a>
+  <a class="repo-link ml2 rv dl2" href="https://github.com/XavierGoff/Cleanstep-X/blob/main/docs/Cleanstep-X_Portfolio.pdf" target="_blank" rel="noopener">Full portfolio (PDF) ↗</a>
+</section>
+
+</div>
+
+<div class="back-row"><a class="repo-link" href="../index.html#projects">← Back to all projects</a></div>
+
+<footer>
+  <span>© 2026 XAVIER GOFF</span>
+  <span>DESIGNED BY XAVIER · CODED WITH <a class="credit" href="https://claude.ai" target="_blank" rel="noopener">CLAUDE</a></span>
+</footer>
+
+<script>
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('section.watch').forEach(s => io.observe(s));
+</script>
+<script>
+/* Lightbox — click any image to expand */
+const lb = document.createElement('div');
+lb.className = 'lightbox';
+lb.innerHTML = '<img alt=""><button class="lb-nav lb-prev" aria-label="Previous page">←</button><button class="lb-nav lb-next" aria-label="Next page">→</button><div class="lb-count"></div>';
+document.body.appendChild(lb);
+const lbImg = lb.querySelector('img');
+function openLightbox(src){ lb.classList.remove('gal'); lbImg.src = src; lb.classList.add('open'); }
+function closeLightbox(){ lb.classList.remove('open', 'gal'); }
+lb.addEventListener('click', e => { if (!e.target.closest('.lb-nav')) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox(); });
+</script>
+<script>
+/* ============================================================
+   PORTFOLIO PAGES — one entry per A3 page.
+   Images live in photos/cleanstepx/portfolio/ (p1.jpg … p12.jpg).
+   ============================================================ */
+const PAGES = [
+  { src: "../photos/cleanstepx/portfolio/p1.jpg", label: "Page 01 — Cover", title: "Cleanstep-X",
+    text: "The Design Engineering Principles footwear project: rethink an everyday shoe.",
+    points: ["Individual first-year project", "Brief: innovate on footwear", "Final concept: a detachable, washable upper"] },
+  { src: "../photos/cleanstepx/portfolio/p2.jpg", label: "Page 02 — Initial Exploration", title: "Why Do We Wear Shoes?",
+    text: "Starting from what shoes are for, and where they fail.",
+    points: ["Seven areas to innovate, from durability to hygiene", "Common problems with footwear", "Existing products: Nike Mag, Adidas Futurecraft Loop, Air Force 1"] },
+  { src: "../photos/cleanstepx/portfolio/p3.jpg", label: "Page 03 — 5 W's & HMW", title: "Finding the Problem",
+    text: "Research into shoe hygiene, framed as who, what, when, where, why and how.",
+    points: ["Sweat trapped in shoes breeds bacteria and odour", "Proper cleaning can extend a shoe's life by 25–40%", "The final how-might-we question"] },
+  { src: "../photos/cleanstepx/portfolio/p4.jpg", label: "Page 04 — Ideation", title: "15 Ideas",
+    text: "Fifteen ways to make shoes cleaner, drawn and described.",
+    points: ["Detachable uppers and zip-off soles", "Drying, ventilation and absorbing pads", "UV disinfection and colour-changing insoles"] },
+  { src: "../photos/cleanstepx/portfolio/p5.jpg", label: "Page 05 — Development", title: "Two Concepts",
+    text: "The two strongest ideas, developed and stress-tested for what could go wrong.",
+    points: ["Detachable sole for washing", "UV lights for disinfection", "Potential setbacks and fixes for each", "AI renders to visualise both (labelled)"] },
+  { src: "../photos/cleanstepx/portfolio/p6.jpg", label: "Page 06 — Lo-Fi Prototyping", title: "Testing Both Concepts",
+    text: "Quick prototypes that decided the direction.",
+    points: ["The strap let the upper move → clip-on lock", "The electronics were bulky, fragile and not waterproof", "Decision: no electronics outside the sole"] },
+  { src: "../photos/cleanstepx/portfolio/p7.jpg", label: "Page 07 — Requirements", title: "Requirements & Specification",
+    text: "Six requirements, each with a measurable specification.",
+    points: ["≥300 N pull-off over 1000+ attach cycles", "500+ washes at 40 °C, dry within 8 hours", "Detach in ≤15 s with 10–20 N", "Audible click and a visual lock indicator"] },
+  { src: "../photos/cleanstepx/portfolio/p8.jpg", label: "Page 08 — Morphological Analysis", title: "Four Iterations",
+    text: "Combining solutions for each requirement into four candidate designs, then a final one.",
+    points: ["Attachment: rails, tabs, twist-lock or mechanical lock", "Upper: knitted polyester", "Support: internal stabilising cage", "Feedback: click plus colour indicator"] },
+  { src: "../photos/cleanstepx/portfolio/p9.jpg", label: "Page 09 — Storyboard", title: "How It's Used",
+    text: "A hot, muddy summer walk in London — from dirty shoe to good as new.",
+    points: ["The shoe gets dirty and sweaty", "Unclip the upper from the sole", "Upper in the washing machine, sole scrubbed by hand"] },
+  { src: "../photos/cleanstepx/portfolio/p10.jpg", label: "Page 10 — Final Design", title: "The Solution to Shoe Hygiene",
+    text: "A detachable upper and sole that lock together with a thumb-operated mechanism.",
+    points: ["Mechanical lock with a thumb release", "Knitted polyester upper and TPU stabilising cage", "Colour-change lock indicator", "Flush, soft-overmoulded mechanism"] },
+  { src: "../photos/cleanstepx/portfolio/p11.jpg", label: "Page 11 — Benchmarking", title: "Against Real Shoes",
+    text: "Scored against the Skechers Bobs D'Vine, Adidas Cloudfoam Move and Nike Air Force 1.",
+    points: ["Strongest on hygiene, adaptability and material waste", "Weaker on comfort and convenience"] },
+  { src: "../photos/cleanstepx/portfolio/p12.jpg", label: "Page 12 — Design Validation", title: "Does It Work?",
+    text: "Market evidence, a user survey and a check against every requirement.",
+    points: ["88% of people surveyed would buy it", "59% would pay more for it", "Predicted price: £95–140", "All six requirements met"] }
+];
+
+(() => {
+  const frame = document.getElementById('pf-frame');
+  const dots  = document.getElementById('pf-dots');
+  const text  = document.getElementById('pf-text');
+  const cap   = document.getElementById('pf-cap');
+  let cur = 0;
+
+  const imgs = PAGES.map((p, i) => {
+    const im = new Image();
+    im.src = p.src; im.alt = p.label; if (i) im.loading = 'lazy';
+    im.onerror = () => { const d = document.createElement('div'); d.className = 'pf-empty'; d.textContent = 'ADD ' + p.src.replace('../', ''); im.replaceWith(d); imgs[i] = d; if (i === cur) d.style.zIndex = 1; else d.style.display = 'none'; };
+    im.addEventListener('click', () => openGallery());
+    frame.appendChild(im);
+    const b = document.createElement('button');
+    b.className = 'pf-dot'; b.setAttribute('aria-label', p.label);
+    b.addEventListener('click', () => go(i));
+    dots.appendChild(b);
+    return im;
+  });
+
+  function render(i, dir) {
+    imgs.forEach((el, k) => {
+      if (el.tagName !== 'IMG') { el.style.display = k === i ? '' : 'none'; return; }
+      el.classList.remove('on', 'off-l');
+      if (k === i) el.classList.add('on'); else if (dir < 0 ? k > i : k < i) el.classList.add('off-l');
+    });
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    const p = PAGES[i];
+    text.classList.add('fade');
+    setTimeout(() => {
+      text.innerHTML =
+        '<div class="pf-count"><b>' + String(i + 1).padStart(2, '0') + '</b> / ' + String(PAGES.length).padStart(2, '0') + '</div>' +
+        '<div class="kicker" style="margin-bottom:10px;font-size:11px;letter-spacing:.3em">' + p.label + '</div>' +
+        '<h3>' + p.title + '</h3><p>' + p.text + '</p>' +
+        '<ul class="pf-list">' + p.points.map(t => '<li>' + t + '</li>').join('') + '</ul>';
+      text.classList.remove('fade');
+    }, 200);
+    cap.textContent = p.label;
+  }
+  const lbCount = lb.querySelector('.lb-count');
+  function syncLb() { lbImg.src = PAGES[cur].src; lbCount.textContent = PAGES[cur].label.toUpperCase() + '  ·  ' + (cur + 1) + ' / ' + PAGES.length; }
+  function openGallery() { syncLb(); lb.classList.add('open', 'gal'); }
+  lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); go(cur - 1); syncLb(); });
+  lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); go(cur + 1); syncLb(); });
+  function go(i) { const n = (i + PAGES.length) % PAGES.length; const dir = n >= cur ? 1 : -1; cur = n; render(cur, dir); }
+
+  document.getElementById('pf-prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('pf-next').addEventListener('click', () => go(cur + 1));
+  document.addEventListener('keydown', e => {
+    if (lb.classList.contains('open')) {
+      if (!lb.classList.contains('gal')) return;
+      if (e.key === 'ArrowRight') { go(cur + 1); syncLb(); }
+      if (e.key === 'ArrowLeft') { go(cur - 1); syncLb(); }
+      return;
+    }
+    const r = frame.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+  let x0 = null;
+  frame.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  frame.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+
+  render(0, 1);
+})();
+
+document.querySelectorAll('.case figure:not(.hero-film) > img').forEach(im => im.addEventListener('click', () => openLightbox(im.src)));
+</script>
+</body>
+</html>

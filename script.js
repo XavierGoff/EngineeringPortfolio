@@ -67,6 +67,20 @@ const PROJECTS = [
     imageHover: "photos/makeathon-iso.png"
   },
   {
+    more: true,          // shown in the compact "More work" row, not as a full card
+    short: "A trainer with a detachable, machine-washable upper and a thumb-release lock",
+    category: "Concept",
+    title: "Cleanstep-X",
+    subtitle: "Design Engineering Principles — Imperial College London",
+    years: "2025–2026",
+    description: "Designed a trainer with a detachable upper that unclips with one thumb, so the upper can go straight in the washing machine and the sole can be scrubbed clean. Taken from hygiene research and 15 ideas through lo-fi prototypes, measurable requirements, four design iterations and a user survey.",
+    awards: [],
+    slug: "cleanstep-x",
+    contributors: [],
+    image: "photos/cleanstepx-front.png",
+    imageHover: "photos/cleanstepx-iso.png"
+  },
+  {
     category: "Course",
     title: "Lecture Pulse",
     subtitle: "Human Centred Design — Imperial College London",
@@ -211,7 +225,7 @@ const MARQUEE_TEXT = "DESIGN · BUILD · TEST · ITERATE · ";
 
 /* ---------- render projects ---------- */
 const list = document.getElementById('project-list');
-PROJECTS.forEach((p, i) => {
+PROJECTS.filter(p => !p.more).forEach((p, i) => {
   const fig = 'NO. ' + String(i + 1).padStart(2, '0');
   const el = document.createElement('article');
   el.className = 'proj watch';
@@ -224,7 +238,7 @@ PROJECTS.forEach((p, i) => {
     ${p.slug ? '<span class="open-hint">OPEN \u2192</span>' : ''}
     <div class="proj-head reveal">
       <h3>${p.title}</h3>
-      <span class="proj-cat">${p.category}</span>
+      <span class="proj-cat" data-cat="${p.category}">${p.category}</span>
       <span class="proj-years">${p.years}</span>
     </div>
     ${p.contributors && p.contributors.length ? `<div class="contribs reveal d1">WITH ${p.contributors.map(c =>
@@ -247,6 +261,20 @@ PROJECTS.forEach((p, i) => {
     </div>`;
   list.appendChild(el);
 });
+
+/* ---------- "More work": smaller projects as compact one-line links ---------- */
+const MORE = PROJECTS.filter(p => p.more);
+const moreEl = document.getElementById('more-work');
+if (moreEl && MORE.length) {
+  moreEl.innerHTML = `<div class="more-head reveal">More Work</div>` + MORE.map(p => `
+    <a class="more-item reveal d1" href="${p.slug ? `projects/${p.slug}.html` : '#'}">
+      <span class="more-title">${p.title}</span>
+      <span class="proj-cat" data-cat="${p.category}">${p.category}</span>
+      <span class="more-desc">${p.short || p.subtitle}</span>
+      <span class="more-years">${p.years}</span>
+      <span class="more-arrow">\u2192</span>
+    </a>`).join('');
+}
 
 /* ---------- nav dropdown: one link per project page ---------- */
 document.getElementById('proj-menu').innerHTML = PROJECTS
